@@ -9,9 +9,6 @@ spring:
       uri: ${MONGODB_URI}
       database: ${MONGODB_DATABASE:instant_lottery}
       auto-index-creation: true
-    redis:
-      host: ${REDIS_HOST:localhost}
-      port: ${REDIS_PORT:6379}
   jackson:
     serialization:
       write-dates-as-timestamps: false

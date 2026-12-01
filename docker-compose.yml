@@ -1,28 +1,12 @@
 services:
-  redis:
-    image: redis:7-alpine
-    container_name: instant-lottery-redis
-    ports:
-      - "6379:6379"
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-
   backend:
     build:
       context: ./backend-java
       dockerfile: Dockerfile
     container_name: instant-lottery-backend
-    depends_on:
-      redis:
-        condition: service_healthy
     environment:
       MONGODB_URI: ${MONGODB_URI}
       MONGODB_DATABASE: ${MONGODB_DATABASE:-instant_lottery}
-      REDIS_HOST: redis
-      REDIS_PORT: 6379
       JWT_SECRET: ${JWT_SECRET}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:3000,http://localhost}
       DEMO_CREDITS_ENABLED: ${DEMO_CREDITS_ENABLED:-false}

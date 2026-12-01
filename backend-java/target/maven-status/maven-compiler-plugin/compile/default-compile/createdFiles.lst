@@ -63,6 +63,7 @@ com\instantlottery\admin\AuditLog.class
 com\instantlottery\game\GameConfigVersion.class
 com\instantlottery\auth\AuthResponse.class
 com\instantlottery\wallet\WalletService.class
+com\instantlottery\common\RedisLockService$LockEntry.class
 com\instantlottery\auth\JwtService.class
 com\instantlottery\common\OperationsClient.class
 com\instantlottery\round\Round.class

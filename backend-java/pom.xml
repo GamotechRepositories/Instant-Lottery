@@ -14,7 +14,7 @@
     <artifactId>instant-lottery-backend</artifactId>
     <version>1.0.0</version>
     <name>Instant Lottery Backend</name>
-    <description>Production-quality Instant Lottery game backend with Spring Boot 3, MongoDB, Redis, and WebSocket STOMP</description>
+    <description>Production-quality Instant Lottery game backend with Spring Boot 3, MongoDB, and WebSocket STOMP</description>
 
     <properties>
         <java.version>21</java.version>
@@ -32,10 +32,6 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-mongodb</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-data-redis</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>

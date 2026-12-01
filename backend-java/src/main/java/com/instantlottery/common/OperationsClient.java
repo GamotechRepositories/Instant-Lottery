@@ -5,7 +5,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
@@ -27,7 +26,6 @@ import java.util.concurrent.ConcurrentHashMap;
 public class OperationsClient {
 
     private static final Logger log = LoggerFactory.getLogger(OperationsClient.class);
-    private static final String SESSION_KEY_PREFIX = "ops:session:";
 
     public record LaunchSessionInfo(
             String token,
@@ -50,7 +48,6 @@ public class OperationsClient {
     private final String apiUrl;
     private final String internalServiceKey;
     private final RestClient restClient;
-    private final StringRedisTemplate redisTemplate;
     private final ObjectMapper objectMapper;
     private final Map<UUID, LaunchSessionInfo> activeSessions = new ConcurrentHashMap<>();
 
@@ -58,7 +55,7 @@ public class OperationsClient {
             @Value("${app.ops.enabled:false}") boolean enabled,
             @Value("${app.ops.api-url:}") String apiUrl,
             @Value("${app.ops.internal-service-key:}") String internalServiceKey) {
-        this(enabled, apiUrl, internalServiceKey, null, new ObjectMapper());
+        this(enabled, apiUrl, internalServiceKey, new ObjectMapper());
     }
 
     @Autowired
@@ -66,13 +63,11 @@ public class OperationsClient {
             @Value("${app.ops.enabled:false}") boolean enabled,
             @Value("${app.ops.api-url:}") String apiUrl,
             @Value("${app.ops.internal-service-key:}") String internalServiceKey,
-            StringRedisTemplate redisTemplate,
             ObjectMapper objectMapper) {
         this.enabled = enabled;
         this.apiUrl = apiUrl != null ? apiUrl.trim().replaceAll("/+$", "") : "";
         this.internalServiceKey = internalServiceKey != null ? internalServiceKey.trim() : "";
         this.restClient = RestClient.builder().build();
-        this.redisTemplate = redisTemplate;
         this.objectMapper = objectMapper;
     }
 
@@ -89,40 +84,13 @@ public class OperationsClient {
             return;
         }
         activeSessions.put(userId, info);
-        if (redisTemplate != null) {
-            try {
-                redisTemplate.opsForValue().set(
-                        SESSION_KEY_PREFIX + userId,
-                        objectMapper.writeValueAsString(info),
-                        Duration.ofHours(24)
-                );
-            } catch (Exception ex) {
-                log.debug("Could not persist ops session to Redis: {}", ex.getMessage());
-            }
-        }
     }
 
     public Optional<LaunchSessionInfo> getUserSession(UUID userId) {
         if (userId == null) {
             return Optional.empty();
         }
-        LaunchSessionInfo local = activeSessions.get(userId);
-        if (local != null) {
-            return Optional.of(local);
-        }
-        if (redisTemplate != null) {
-            try {
-                String json = redisTemplate.opsForValue().get(SESSION_KEY_PREFIX + userId);
-                if (json != null) {
-                    LaunchSessionInfo info = objectMapper.readValue(json, LaunchSessionInfo.class);
-                    activeSessions.put(userId, info);
-                    return Optional.of(info);
-                }
-            } catch (Exception ex) {
-                log.debug("Could not read ops session from Redis: {}", ex.getMessage());
-            }
-        }
-        return Optional.empty();
+        return Optional.ofNullable(activeSessions.get(userId));
     }
 
     /**
