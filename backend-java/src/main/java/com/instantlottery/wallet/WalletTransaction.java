@@ -23,9 +23,19 @@ public class WalletTransaction {
 
     private long amountMinor;
 
+    private long balanceBeforeMinor;
+
     private long balanceAfterMinor;
 
     private String referenceId;
+
+    private String periodNumber;
+
+    private String initiatedBy;
+
+    private String reason;
+
+    private String status = "COMPLETED";
 
     @Indexed(unique = true, sparse = true)
     private String idempotencyKey;
@@ -42,10 +52,20 @@ public class WalletTransaction {
     public void setType(TransactionType type) { this.type = type; }
     public long getAmountMinor() { return amountMinor; }
     public void setAmountMinor(long amountMinor) { this.amountMinor = amountMinor; }
+    public long getBalanceBeforeMinor() { return balanceBeforeMinor; }
+    public void setBalanceBeforeMinor(long balanceBeforeMinor) { this.balanceBeforeMinor = balanceBeforeMinor; }
     public long getBalanceAfterMinor() { return balanceAfterMinor; }
     public void setBalanceAfterMinor(long balanceAfterMinor) { this.balanceAfterMinor = balanceAfterMinor; }
     public String getReferenceId() { return referenceId; }
     public void setReferenceId(String referenceId) { this.referenceId = referenceId; }
+    public String getPeriodNumber() { return periodNumber; }
+    public void setPeriodNumber(String periodNumber) { this.periodNumber = periodNumber; }
+    public String getInitiatedBy() { return initiatedBy; }
+    public void setInitiatedBy(String initiatedBy) { this.initiatedBy = initiatedBy; }
+    public String getReason() { return reason; }
+    public void setReason(String reason) { this.reason = reason; }
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
     public String getIdempotencyKey() { return idempotencyKey; }
     public void setIdempotencyKey(String idempotencyKey) { this.idempotencyKey = idempotencyKey; }
     public Instant getCreatedAt() { return createdAt; }

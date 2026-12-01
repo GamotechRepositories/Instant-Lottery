@@ -115,6 +115,7 @@ public class DemoWalletProvider implements WalletProvider {
         tx.setUserId(userId);
         tx.setType(TransactionType.BET_DEBIT);
         tx.setAmountMinor(-amountMinor);
+        tx.setBalanceBeforeMinor(updated.getAvailableBalanceMinor() + amountMinor);
         tx.setBalanceAfterMinor(updated.getAvailableBalanceMinor());
         tx.setReferenceId(referenceId);
         tx.setIdempotencyKey(idempotencyKey);
@@ -189,12 +190,41 @@ public class DemoWalletProvider implements WalletProvider {
         tx.setUserId(userId);
         tx.setType(type);
         tx.setAmountMinor(amountMinor);
+        tx.setBalanceBeforeMinor(updated.getAvailableBalanceMinor() - amountMinor);
         tx.setBalanceAfterMinor(updated.getAvailableBalanceMinor());
         tx.setReferenceId(referenceId);
         tx.setIdempotencyKey(idempotencyKey);
         transactionRepository.save(tx);
 
         return updated;
+    }
+
+    public WalletTransaction adminAdjust(UUID userId, boolean isCredit, long amountMinor,
+                                         String referenceId, String idempotencyKey,
+                                         String initiatedBy, String reason) {
+        if (amountMinor <= 0) {
+            throw new BusinessException(HttpStatus.BAD_REQUEST, "INVALID_AMOUNT", "Adjustment amount must be positive");
+        }
+        if (idempotencyKey != null) {
+            Optional<WalletTransaction> existing = transactionRepository.findByIdempotencyKey(idempotencyKey);
+            if (existing.isPresent()) {
+                return existing.get();
+            }
+        }
+        Wallet updated = isCredit ? localCredit(userId, amountMinor) : localDebit(userId, amountMinor);
+        WalletTransaction tx = new WalletTransaction();
+        tx.setWalletId(updated.getId());
+        tx.setUserId(userId);
+        tx.setType(isCredit ? TransactionType.ADMIN_CREDIT : TransactionType.ADMIN_DEBIT);
+        tx.setAmountMinor(isCredit ? amountMinor : -amountMinor);
+        tx.setBalanceBeforeMinor(isCredit ? updated.getAvailableBalanceMinor() - amountMinor : updated.getAvailableBalanceMinor() + amountMinor);
+        tx.setBalanceAfterMinor(updated.getAvailableBalanceMinor());
+        tx.setReferenceId(referenceId);
+        tx.setIdempotencyKey(idempotencyKey);
+        tx.setInitiatedBy(initiatedBy);
+        tx.setReason(reason);
+        tx.setStatus("COMPLETED");
+        return transactionRepository.save(tx);
     }
 
     private Wallet localCredit(UUID userId, long amountMinor) {

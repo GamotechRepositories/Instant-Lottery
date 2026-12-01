@@ -33,11 +33,27 @@ public class GameConfigService {
 
     @Transactional
     public GameConfigVersion saveNewConfig(GameConfigData data, UUID adminId) {
+        return saveNewConfig(data, adminId, Instant.now(), null);
+    }
+
+    @Transactional
+    public GameConfigVersion saveNewConfig(GameConfigData data, UUID adminId, Instant effectiveFrom, String reason) {
+        int nextVersion = repository.findFirstByOrderByCreatedAtDesc()
+                .map(v -> v.getVersionNumber() + 1)
+                .orElse(1);
         GameConfigVersion version = new GameConfigVersion();
-        version.setEffectiveFrom(Instant.now());
+        version.setEffectiveFrom(effectiveFrom != null ? effectiveFrom : Instant.now());
         version.setConfigJson(serialize(data));
         version.setCreatedBy(adminId);
+        version.setVersionNumber(nextVersion);
+        version.setReason(reason);
         return repository.save(version);
+    }
+
+    @Transactional(readOnly = true)
+    public java.util.List<GameConfigVersion> listVersions() {
+        return repository.findAll(org.springframework.data.domain.Sort.by(
+                org.springframework.data.domain.Sort.Direction.DESC, "createdAt"));
     }
 
     public String serialize(GameConfigData data) {

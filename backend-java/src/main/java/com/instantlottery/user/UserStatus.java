@@ -2,5 +2,8 @@ package com.instantlottery.user;
 
 public enum UserStatus {
     ACTIVE,
-    SUSPENDED
+    SUSPENDED,
+    BLOCKED,
+    SELF_EXCLUDED,
+    UNDER_REVIEW
 }

@@ -84,4 +84,28 @@ public class WalletService {
             demo.syncAuthoritativeBalance(userId, authoritativeBalanceMinor);
         }
     }
+
+    @Transactional
+    public WalletTransaction adminAdjust(UUID userId, boolean isCredit, long amountMinor,
+                                         String referenceId, String idempotencyKey,
+                                         String initiatedBy, String reason) {
+        if (walletProvider instanceof DemoWalletProvider demo) {
+            return demo.adminAdjust(userId, isCredit, amountMinor, referenceId, idempotencyKey, initiatedBy, reason);
+        }
+        Wallet updated = isCredit
+                ? walletProvider.credit(userId, TransactionType.ADMIN_CREDIT, amountMinor, referenceId, idempotencyKey)
+                : walletProvider.debit(userId, amountMinor, referenceId, idempotencyKey);
+        return transactionRepository.findByIdempotencyKey(idempotencyKey).orElseGet(() -> {
+            WalletTransaction tx = new WalletTransaction();
+            tx.setWalletId(updated.getId());
+            tx.setUserId(userId);
+            tx.setType(isCredit ? TransactionType.ADMIN_CREDIT : TransactionType.ADMIN_DEBIT);
+            tx.setAmountMinor(isCredit ? amountMinor : -amountMinor);
+            tx.setBalanceAfterMinor(updated.getAvailableBalanceMinor());
+            tx.setReferenceId(referenceId);
+            tx.setInitiatedBy(initiatedBy);
+            tx.setReason(reason);
+            return tx;
+        });
+    }
 }

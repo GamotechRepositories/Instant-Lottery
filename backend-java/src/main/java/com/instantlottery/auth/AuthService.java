@@ -89,9 +89,14 @@ public class AuthService {
                     "Invalid username or password");
         }
         if (user.getStatus() != UserStatus.ACTIVE) {
-            throw new BusinessException(HttpStatus.FORBIDDEN, "ACCOUNT_SUSPENDED",
-                    "Your account is suspended");
+            throw new BusinessException(HttpStatus.FORBIDDEN, "ACCOUNT_" + user.getStatus().name(),
+                    "Your account is " + user.getStatus().name().toLowerCase().replace('_', ' '));
         }
+
+        user.setLastLoginAt(java.time.Instant.now());
+        user.setLastLoginIp(clientIp);
+        user.setUpdatedAt(java.time.Instant.now());
+        userRepository.save(user);
 
         return new AuthResponse(
                 jwtService.generateAccessToken(user),

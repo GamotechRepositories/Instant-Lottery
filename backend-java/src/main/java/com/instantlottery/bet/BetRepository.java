@@ -10,6 +10,7 @@ import java.util.UUID;
 
 public interface BetRepository extends MongoRepository<Bet, UUID> {
     List<Bet> findByUserIdAndClientBetId(UUID userId, String clientBetId);
+    List<Bet> findByRoundId(UUID roundId);
     List<Bet> findByRoundIdAndStatus(UUID roundId, BetStatus status);
     List<Bet> findByUserIdAndStatusOrderByCreatedAtDesc(UUID userId, BetStatus status);
     Page<Bet> findByUserIdOrderByCreatedAtDesc(UUID userId, Pageable pageable);

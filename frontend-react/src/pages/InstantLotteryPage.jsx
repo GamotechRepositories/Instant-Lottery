@@ -5,7 +5,6 @@ import {
   Wallet,
   RefreshCw,
   FileText,
-  Shield,
   LogOut,
   Clock,
   CheckCircle2,
@@ -295,15 +294,6 @@ export default function InstantLotteryPage() {
                   </Link>
                 );
               })()}
-              {user?.role === 'ADMIN' && (
-                <Link
-                  to="/admin"
-                  className="flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-white/20 text-white border border-white/30"
-                >
-                  <Shield className="w-3 h-3" />
-                  Admin
-                </Link>
-              )}
             </div>
 
             <div className="flex items-center gap-2">

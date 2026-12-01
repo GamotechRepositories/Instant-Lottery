@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background: #f5f6fa;
+    color: #1e293b;
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+/* 3D Stacked Logo matching reference layout */
+.lottery-logo-3d {
+  color: #ffffff;
+  letter-spacing: 0.06em;
+  text-shadow:
+    0 2px 0 #c2410c,
+    0 4px 0 #9a3412,
+    0 6px 14px rgba(124, 45, 18, 0.45),
+    0 0 20px rgba(255, 255, 255, 0.35);
+}
+
+/* Segmented Countdown Box */
+.timer-digit-box {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  border: 1px solid rgba(14, 165, 233, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 6px rgba(15, 23, 42, 0.1);
+}
+
+/* CSS-generated 3D Lottery Number Balls (colored outer ring + white inner disc + colored digit) */
+.lottery-ball {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-weight: 800;
+  box-shadow:
+    inset 0 -2px 4px rgba(0, 0, 0, 0.25),
+    0 3px 8px rgba(15, 23, 42, 0.2);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lottery-ball::before {
+  content: '';
+  position: absolute;
+  inset: 16%;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f1f5f9 75%, #e2e8f0 100%);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+}
+
+.lottery-ball > span,
+.lottery-ball {
+  z-index: 1;
+}
+
+.lottery-ball-label {
+  position: relative;
+  z-index: 2;
+}
+
+.ball-green {
+  background: conic-gradient(#16a34a 0deg 35deg, #dcfce7 35deg 55deg, #22c55e 55deg 125deg, #dcfce7 125deg 145deg, #16a34a 145deg 215deg, #dcfce7 215deg 235deg, #22c55e 235deg 305deg, #dcfce7 305deg 325deg, #16a34a 325deg 360deg);
+  color: #16a34a;
+}
+
+.ball-red {
+  background: conic-gradient(#dc2626 0deg 35deg, #fee2e2 35deg 55deg, #ef4444 55deg 125deg, #fee2e2 125deg 145deg, #dc2626 145deg 215deg, #fee2e2 215deg 235deg, #ef4444 235deg 305deg, #fee2e2 305deg 325deg, #dc2626 325deg 360deg);
+  color: #dc2626;
+}
+
+.ball-zero {
+  background:
+    conic-gradient(transparent 0deg 35deg, rgba(255, 255, 255, 0.75) 35deg 55deg, transparent 55deg 125deg, rgba(255, 255, 255, 0.75) 125deg 145deg, transparent 145deg 215deg, rgba(255, 255, 255, 0.75) 215deg 235deg, transparent 235deg 305deg, rgba(255, 255, 255, 0.75) 305deg 325deg, transparent 325deg 360deg),
+    linear-gradient(135deg, #ef4444 0%, #dc2626 50%, #9333ea 50%, #7e22ce 100%);
+}
+
+.ball-zero::before {
+  background: linear-gradient(135deg, #fff1f2 0%, #ffffff 50%, #f3e8ff 50%, #ffffff 100%);
+}
+
+.ball-zero .lottery-ball-label {
+  background: linear-gradient(135deg, #dc2626 0%, #dc2626 50%, #9333ea 50%, #9333ea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ball-five {
+  background:
+    conic-gradient(transparent 0deg 35deg, rgba(255, 255, 255, 0.75) 35deg 55deg, transparent 55deg 125deg, rgba(255, 255, 255, 0.75) 125deg 145deg, transparent 145deg 215deg, rgba(255, 255, 255, 0.75) 215deg 235deg, transparent 235deg 305deg, rgba(255, 255, 255, 0.75) 305deg 325deg, transparent 325deg 360deg),
+    linear-gradient(135deg, #22c55e 0%, #16a34a 50%, #9333ea 50%, #7e22ce 100%);
+}
+
+.ball-five::before {
+  background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 50%, #f3e8ff 50%, #ffffff 100%);
+}
+
+.ball-five .lottery-ball-label {
+  background: linear-gradient(135deg, #16a34a 0%, #16a34a 50%, #9333ea 50%, #9333ea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes spinSlow {
+  0% { transform: rotate(0deg) scale(0.95); }
+  50% { transform: rotate(180deg) scale(1.06); }
+  100% { transform: rotate(360deg) scale(0.95); }
+}
+
+.ball-spinning {
+  animation: spinSlow 0.75s linear infinite;
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes logoPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes splashBar {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-logo-pop {
+  animation: logoPopIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-splash-bar {
+  animation: splashBar 1.85s ease-out forwards;
+}

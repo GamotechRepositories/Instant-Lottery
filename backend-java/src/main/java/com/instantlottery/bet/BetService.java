@@ -117,6 +117,9 @@ public class BetService {
                 "BET:" + userId + ":" + request.clientBetId()
         );
 
+        long balanceAfter = updatedWallet.getAvailableBalanceMinor();
+        long balanceBefore = balanceAfter + totalStake;
+
         List<Bet> savedBets = new ArrayList<>();
         for (BetItemRequest item : request.items()) {
             Bet bet = new Bet();
@@ -131,8 +134,19 @@ public class BetService {
             bet.setStatus(BetStatus.PENDING);
             bet.setPayoutMinor(0L);
             bet.setClientBetId(request.clientBetId());
+            bet.setWalletBalanceBeforeMinor(balanceBefore);
+            bet.setWalletBalanceAfterMinor(balanceAfter);
             savedBets.add(betRepository.save(bet));
         }
+
+        eventPublisher.publishAdminEvent("BET_PLACED", Map.of(
+                "roundId", round.getId().toString(),
+                "gameMode", round.getGameMode().name(),
+                "periodNumber", round.getPeriodNumber(),
+                "userId", userId.toString(),
+                "totalStakeMinor", totalStake,
+                "betCount", savedBets.size()
+        ));
 
         eventPublisher.publishUserEvent(userId, new UserEventMessage(
                 "BET_ACCEPTED",

@@ -29,6 +29,28 @@ public class User {
 
     private Instant updatedAt = Instant.now();
 
+    private String mobileNumber;
+
+    private Instant lastLoginAt;
+
+    private String lastLoginIp;
+
+    private String deviceFingerprint;
+
+    private String riskLevel = "LOW";
+
+    private int riskScore = 0;
+
+    private Long dailyBetLimitMinor;
+
+    private Instant selfExcludedUntil;
+
+    private boolean twoFactorEnabled = false;
+
+    private String twoFactorSecret;
+
+    private UUID createdByAdminId;
+
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
     public String getUsername() { return username; }
@@ -45,4 +67,26 @@ public class User {
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(Instant updatedAt) { this.updatedAt = updatedAt; }
+    public String getMobileNumber() { return mobileNumber; }
+    public void setMobileNumber(String mobileNumber) { this.mobileNumber = mobileNumber; }
+    public Instant getLastLoginAt() { return lastLoginAt; }
+    public void setLastLoginAt(Instant lastLoginAt) { this.lastLoginAt = lastLoginAt; }
+    public String getLastLoginIp() { return lastLoginIp; }
+    public void setLastLoginIp(String lastLoginIp) { this.lastLoginIp = lastLoginIp; }
+    public String getDeviceFingerprint() { return deviceFingerprint; }
+    public void setDeviceFingerprint(String deviceFingerprint) { this.deviceFingerprint = deviceFingerprint; }
+    public String getRiskLevel() { return riskLevel; }
+    public void setRiskLevel(String riskLevel) { this.riskLevel = riskLevel; }
+    public int getRiskScore() { return riskScore; }
+    public void setRiskScore(int riskScore) { this.riskScore = riskScore; }
+    public Long getDailyBetLimitMinor() { return dailyBetLimitMinor; }
+    public void setDailyBetLimitMinor(Long dailyBetLimitMinor) { this.dailyBetLimitMinor = dailyBetLimitMinor; }
+    public Instant getSelfExcludedUntil() { return selfExcludedUntil; }
+    public void setSelfExcludedUntil(Instant selfExcludedUntil) { this.selfExcludedUntil = selfExcludedUntil; }
+    public boolean isTwoFactorEnabled() { return twoFactorEnabled; }
+    public void setTwoFactorEnabled(boolean twoFactorEnabled) { this.twoFactorEnabled = twoFactorEnabled; }
+    public String getTwoFactorSecret() { return twoFactorSecret; }
+    public void setTwoFactorSecret(String twoFactorSecret) { this.twoFactorSecret = twoFactorSecret; }
+    public UUID getCreatedByAdminId() { return createdByAdminId; }
+    public void setCreatedByAdminId(UUID createdByAdminId) { this.createdByAdminId = createdByAdminId; }
 }

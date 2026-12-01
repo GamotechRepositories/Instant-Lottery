@@ -35,13 +35,21 @@ public class CustomUserDetailsService implements UserDetailsService {
     }
 
     private UserDetails toUserDetails(User user) {
+        java.util.List<SimpleGrantedAuthority> authorities = new java.util.ArrayList<>();
+        authorities.add(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()));
+        if (user.getRole().isAdminRole()) {
+            authorities.add(new SimpleGrantedAuthority("ROLE_ADMIN_PANEL"));
+            if (user.getRole() == com.instantlottery.user.UserRole.ADMIN) {
+                authorities.add(new SimpleGrantedAuthority("ROLE_SUPER_ADMIN"));
+            }
+        }
         return new AuthenticatedUser(
                 user.getId(),
                 user.getUsername(),
                 user.getPasswordHash(),
                 user.getRole(),
                 user.getStatus() == UserStatus.ACTIVE,
-                List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()))
+                authorities
         );
     }
 }

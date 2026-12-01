@@ -42,6 +42,20 @@ public class Bet {
 
     private Instant settledAt;
 
+    private Long walletBalanceBeforeMinor;
+
+    private Long walletBalanceAfterMinor;
+
+    private String ipAddress;
+
+    private String deviceFingerprint;
+
+    private boolean riskFlagged = false;
+
+    private String riskReason;
+
+    private String supportNote;
+
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
     public UUID getUserId() { return userId; }
@@ -66,4 +80,18 @@ public class Bet {
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
     public Instant getSettledAt() { return settledAt; }
     public void setSettledAt(Instant settledAt) { this.settledAt = settledAt; }
+    public Long getWalletBalanceBeforeMinor() { return walletBalanceBeforeMinor; }
+    public void setWalletBalanceBeforeMinor(Long walletBalanceBeforeMinor) { this.walletBalanceBeforeMinor = walletBalanceBeforeMinor; }
+    public Long getWalletBalanceAfterMinor() { return walletBalanceAfterMinor; }
+    public void setWalletBalanceAfterMinor(Long walletBalanceAfterMinor) { this.walletBalanceAfterMinor = walletBalanceAfterMinor; }
+    public String getIpAddress() { return ipAddress; }
+    public void setIpAddress(String ipAddress) { this.ipAddress = ipAddress; }
+    public String getDeviceFingerprint() { return deviceFingerprint; }
+    public void setDeviceFingerprint(String deviceFingerprint) { this.deviceFingerprint = deviceFingerprint; }
+    public boolean isRiskFlagged() { return riskFlagged; }
+    public void setRiskFlagged(boolean riskFlagged) { this.riskFlagged = riskFlagged; }
+    public String getRiskReason() { return riskReason; }
+    public void setRiskReason(String riskReason) { this.riskReason = riskReason; }
+    public String getSupportNote() { return supportNote; }
+    public void setSupportNote(String supportNote) { this.supportNote = supportNote; }
 }

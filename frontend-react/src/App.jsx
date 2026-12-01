@@ -8,7 +8,6 @@ import RegisterPage from './pages/RegisterPage';
 import InstantLotteryPage from './pages/InstantLotteryPage';
 import MyHistoryPage from './pages/MyHistoryPage';
 import WalletPage from './pages/WalletPage';
-import AdminDashboardPage from './pages/AdminDashboardPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 function AppRoutes() {
@@ -75,14 +74,6 @@ function AppRoutes() {
           element={
             <ProtectedRoute>
               <WalletPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/admin"
-          element={
-            <ProtectedRoute requireAdmin>
-              <AdminDashboardPage />
             </ProtectedRoute>
           }
         />

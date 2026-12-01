@@ -41,6 +41,12 @@ public class Round {
 
     private Instant settledAt;
 
+    private boolean markedForReview = false;
+
+    private String reviewNote;
+
+    private UUID reviewedBy;
+
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
     public GameModeCode getGameMode() { return gameMode; }
@@ -65,4 +71,10 @@ public class Round {
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
     public Instant getSettledAt() { return settledAt; }
     public void setSettledAt(Instant settledAt) { this.settledAt = settledAt; }
+    public boolean isMarkedForReview() { return markedForReview; }
+    public void setMarkedForReview(boolean markedForReview) { this.markedForReview = markedForReview; }
+    public String getReviewNote() { return reviewNote; }
+    public void setReviewNote(String reviewNote) { this.reviewNote = reviewNote; }
+    public UUID getReviewedBy() { return reviewedBy; }
+    public void setReviewedBy(UUID reviewedBy) { this.reviewedBy = reviewedBy; }
 }

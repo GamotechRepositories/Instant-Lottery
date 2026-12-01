@@ -1,3 +1,4 @@
+com\instantlottery\admin\AdminPanelTest.class
 com\instantlottery\game\PayoutCalculatorTest.class
 com\instantlottery\LotteryIntegrationTest.class
 com\instantlottery\game\ProvablyFairServiceTest.class

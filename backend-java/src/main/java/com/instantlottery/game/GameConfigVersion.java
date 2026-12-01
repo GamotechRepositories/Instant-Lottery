@@ -20,6 +20,10 @@ public class GameConfigVersion {
 
     private UUID createdBy;
 
+    private int versionNumber = 1;
+
+    private String reason;
+
     private Instant createdAt = Instant.now();
 
     public UUID getId() { return id; }
@@ -30,6 +34,10 @@ public class GameConfigVersion {
     public void setConfigJson(String configJson) { this.configJson = configJson; }
     public UUID getCreatedBy() { return createdBy; }
     public void setCreatedBy(UUID createdBy) { this.createdBy = createdBy; }
+    public int getVersionNumber() { return versionNumber; }
+    public void setVersionNumber(int versionNumber) { this.versionNumber = versionNumber; }
+    public String getReason() { return reason; }
+    public void setReason(String reason) { this.reason = reason; }
     public Instant getCreatedAt() { return createdAt; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
 }
