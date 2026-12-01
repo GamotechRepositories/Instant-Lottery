@@ -1,0 +1,4 @@
+app:
+  demo:
+    credits-enabled: true
+    initial-balance-minor: 10000

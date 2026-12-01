@@ -1,0 +1,4 @@
+com\instantlottery\game\PayoutCalculatorTest.class
+com\instantlottery\LotteryIntegrationTest.class
+com\instantlottery\game\ProvablyFairServiceTest.class
+com\instantlottery\wallet\DemoWalletProviderTest.class
